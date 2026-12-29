@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -26,10 +27,41 @@ pipeline {
             }
         }
 
+        stage('Publish Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        echo "$DOCKERHUB_PASSWORD" | docker login \
+                            -u "$DOCKERHUB_USERNAME" --password-stdin
+
+                        docker tag plantai-detection:1.0 \
+                            "$DOCKERHUB_USERNAME/plantai-detection:1.0"
+
+                        docker tag plantai-traitement:1.0 \
+                            "$DOCKERHUB_USERNAME/plantai-traitement:1.0"
+
+                        docker push "$DOCKERHUB_USERNAME/plantai-detection:1.0"
+
+                        docker push "$DOCKERHUB_USERNAME/plantai-traitement:1.0"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
         stage('Verification') {
             steps {
                 sh 'docker images'
-                echo 'Les deux images Docker ont été construites.'
+                echo 'Les images PlantAI ont été publiées sur Docker Hub.'
             }
         }
     }
