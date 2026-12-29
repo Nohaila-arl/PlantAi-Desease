@@ -64,5 +64,31 @@ pipeline {
                 echo 'Les images PlantAI ont été publiées sur Docker Hub.'
             }
         }
+
+stage('Deploy to Kubernetes') {
+    steps {
+        withCredentials([
+            file(
+                credentialsId: 'kubeconfig-plantai',
+                variable: 'KUBECONFIG'
+            )
+        ]) {
+            sh '''
+                echo "Deployment de PlantAI sur Kubernetes"
+
+                kubectl get deployments
+
+                kubectl apply -f k8s/plantai.yaml
+
+                kubectl rollout restart deployment/agent-traitement
+                kubectl rollout restart deployment/agent-detection
+
+                kubectl rollout status deployment/agent-traitement --timeout=300s
+                kubectl rollout status deployment/agent-detection --timeout=300s
+            '''
+        }
+    }
+}
+
     }
 }
