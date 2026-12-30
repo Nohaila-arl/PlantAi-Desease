@@ -144,7 +144,7 @@ def appeler_gemini(prompt: str):
                 }
             ]
         },
-        timeout=30
+        timeout=90
     )
 
     # Afficher le détail de l'erreur sans exposer la clé

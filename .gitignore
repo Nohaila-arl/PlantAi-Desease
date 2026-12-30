@@ -1,0 +1,59 @@
+
+# =========================
+# PYTHON - FASTAPI
+# =========================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+ENV/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# =========================
+# MODELES IA
+# =========================
+# Les modèles restent disponibles localement
+# mais ne sont pas envoyés sur Git
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# =========================
+# FLUTTER / DART
+# =========================
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/ios/Pods/
+**/android/.gradle/
+**/android/local.properties
+
+# =========================
+# DOCKER
+# =========================
+*.log
+docker-compose.override.yml
+
+# =========================
+# GIT / EDITEURS / SYSTEME
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# JAVASCRIPT
+# =========================
+node_modules/

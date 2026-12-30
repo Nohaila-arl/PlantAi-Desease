@@ -1,0 +1,40 @@
+
+services:
+
+  
+  agent-traitement:
+    build:
+      context: ./backend/agent-traitement
+      dockerfile: Dockerfile
+    image: plantai-traitement:1.0
+    container_name: plantai-traitement
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    environment:
+      PORT: "8000"
+    restart: unless-stopped
+    networks:
+      - plantai-network
+
+
+  agent-detection:
+    build:
+      context: ./backend/agent-detection
+      dockerfile: Dockerfile
+    image: plantai-detection:1.0
+    container_name: plantai-detection
+    ports:
+      - "8000:8000"
+    environment:
+      AGENT_TRAITEMENT_URL: http://agent-traitement:8000/traitement
+    depends_on:
+      - agent-traitement
+    restart: unless-stopped
+    networks:
+      - plantai-network
+
+networks:
+  plantai-network:
+    driver: bridge

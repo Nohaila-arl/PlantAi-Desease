@@ -23,7 +23,7 @@ from ultralytics import YOLO
 
 AGENT_TRAITEMENT_URL = os.environ.get(
     "AGENT_TRAITEMENT_URL",
-    "https://agent-traitement-production.up.railway.app/traitement"
+    "http://plantai-traitement:8000/traitement"
 )
 
 

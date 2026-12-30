@@ -1,49 +1,59 @@
-# ===== Python (agent1, agent2) =====
+
+# =========================
+# PYTHON - FASTAPI
+# =========================
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-venv/
-env/
-ENV/
-.env
-.venv
-pip-log.txt
-pip-delete-this-directory.txt
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
 
-# Modèles / poids volumineux (à adapter si tu veux les versionner via Git LFS)
+# Environnements virtuels
+venv/
+.venv/
+env/
+ENV/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# =========================
+# MODELES IA
+# =========================
+# Les modèles restent disponibles localement
+# mais ne sont pas envoyés sur Git
 *.pt
 *.pth
 *.onnx
 *.h5
 
-# ===== Flutter / Dart =====
-flutter_app/build/
-flutter_app/.dart_tool/
-flutter_app/.flutter-plugin-dependencies
-flutter_app/.packages
-flutter_app/.pub-cache/
-flutter_app/.pub/
-flutter_app/pubspec.lock
-**/ios/Flutter/.last_build_id
+# =========================
+# FLUTTER / DART
+# =========================
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
 **/ios/Pods/
 **/android/.gradle/
 **/android/local.properties
-*.iml
 
-# ===== Éditeurs / OS =====
+# =========================
+# DOCKER
+# =========================
+*.log
+docker-compose.override.yml
+
+# =========================
+# GIT / EDITEURS / SYSTEME
+# =========================
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# ===== Docker =====
-*.log
-docker-compose.override.yml
-
-# ===== Divers =====
+# =========================
+# JAVASCRIPT
+# =========================
 node_modules/
