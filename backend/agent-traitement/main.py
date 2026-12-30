@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -23,7 +24,6 @@ app.add_middleware(
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
-# Garde ici le modèle Gemini que tu utilises actuellement
 GEMINI_MODEL = os.environ.get(
     "GEMINI_MODEL",
     "gemini-3.6-flash"
@@ -128,9 +128,10 @@ def appeler_gemini(prompt: str):
         )
 
     response = requests.post(
-        f"{GEMINI_URL}?key={GEMINI_API_KEY}",
+        GEMINI_URL,
         headers={
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY
         },
         json={
             "contents": [
@@ -146,7 +147,12 @@ def appeler_gemini(prompt: str):
         timeout=30
     )
 
-    response.raise_for_status()
+    # Afficher le détail de l'erreur sans exposer la clé
+    if not response.ok:
+        raise RuntimeError(
+            f"Gemini HTTP {response.status_code}: "
+            f"{response.text}"
+        )
 
     data = response.json()
 
@@ -244,8 +250,7 @@ def generer_traitement(
             ),
             "genere_par": "Fallback",
             "gemini_utilise": False,
-            "erreur":
-                "GEMINI_API_KEY manquante"
+            "erreur": "GEMINI_API_KEY manquante"
         }
 
     # ========================================================
@@ -279,11 +284,9 @@ def generer_traitement(
             "maladie": demande.maladie,
             "plante": demande.plante,
             "traitement": traitement,
-            "genere_par":
-                "Agent Traitement (Gemini)",
+            "genere_par": "Agent Traitement (Gemini)",
             "gemini_utilise": True,
-            "temps_traitement_secondes":
-                temps
+            "temps_traitement_secondes": temps
         }
 
     except Exception as e:
